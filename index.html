@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FH-TDMA LoRa</title>
+<meta name="description" content="FH-TDMA LoRa: frequency-hopping TDMA LoRa radio nets for texts, positions and voice. Install a node, use the phone terminal, build the firmware, or bridge nets with a Raspberry Pi.">
+<meta name="theme-color" content="#e4002b">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#eee);--mute:light-dark(#5e5e5e,#a0a0a0);--line:light-dark(#dcdcdc,#2c2c2c);--card:light-dark(#f5f5f5,#181818);--red:#e4002b;--redink:light-dark(#b8001f,#ff5a72)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--redink)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 8px}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{width:64px;height:64px;flex:none}
+h1{font-size:2.1rem;line-height:1.1;margin:0;letter-spacing:-.01em}
+.tag{margin:4px 0 0;font-size:1.15rem;color:var(--mute)}
+.bands{margin:20px 0 0;max-width:62ch;color:var(--mute)}
+.first{margin:28px 0 0;padding:14px 16px;border-left:4px solid var(--red);background:var(--card);border-radius:0 8px 8px 0;max-width:70ch}
+.first b{color:var(--ink)}
+.go{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:28px 0 8px;padding:0;list-style:none}
+.go a{display:flex;flex-direction:column;height:100%;padding:18px 18px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
+.go a:hover,.go a:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}
+.go .want{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--redink)}
+.go .what{font-size:1.15rem;font-weight:700;margin:6px 0 4px}
+.go .how{color:var(--mute);font-size:.94rem;flex:1}
+.go .btn{display:inline-block;align-self:flex-start;margin-top:14px;padding:7px 14px;border-radius:8px;background:var(--red);color:#fff;font-weight:600;font-size:.94rem}
+section{padding:28px 0 4px}
+h2{font-size:1.35rem;margin:0 0 12px}
+ol.steps{margin:0;padding-left:1.3em;max-width:72ch}
+ol.steps li{margin:6px 0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+td code,li code{font-size:.88em}
+.y{color:light-dark(#0a7a3d,#3ccf7a);font-weight:600}
+.c{color:var(--mute)}
+.n{color:var(--mute)}
+ul.plain{margin:0;padding-left:1.2em;max-width:76ch}
+ul.plain li{margin:5px 0}
+dl.terms{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;max-width:80ch}
+dl.terms dt{font-weight:600}
+dl.terms dd{margin:0;color:var(--mute)}
+.status{display:inline-block;padding:2px 10px;border-radius:999px;background:light-dark(#fff1d6,#3a2a05);color:light-dark(#8a4b00,#f0b050);font-weight:600;font-size:.9rem}
+footer{margin:36px 0 0;padding:22px 0 40px;border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+footer a{color:inherit}
+@media (max-width:560px){h1{font-size:1.7rem}.brand img{width:52px;height:52px}dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <img src="logo.svg" alt="">
+    <div>
+      <h1>FH-TDMA LoRa</h1>
+      <p class="tag">Frequency-hopping LoRa networking, licence-free or amateur</p>
+    </div>
+  </div>
+  <p class="bands">Small radio boards with GPS keep a shared clock, hop together across the band and take turns to transmit, so up to 100 nodes share one net. Licence-free on 902&ndash;928&nbsp;MHz in the US (FCC Part&nbsp;15), or on the 33&nbsp;cm and 70&nbsp;cm amateur bands (Part&nbsp;97) for licensed hams.</p>
+  <p class="first"><b>Which repository do I clone to send my first message?</b> None. Download the setup utility, flash two boards with it, and open the phone terminal in Chrome. Cloning is only for building the firmware yourself or running a Pi bridge.</p>
+</header>
+
+<ul class="go">
+  <li><a href="https://github.com/sf-hab/fhtdma-install/releases/latest">
+    <span class="want">I want to install a node</span>
+    <span class="what">Setup utility</span>
+    <span class="how">Windows and Linux. Flashes a board and sets its net, call sign, band and GPS pins in one window.</span>
+    <span class="btn">Download</span></a></li>
+  <li><a href="https://sf-hab.github.io/fhtdma-web/">
+    <span class="want">I want to use my radio</span>
+    <span class="what">Phone terminal</span>
+    <span class="how">Runs a node from a phone or PC browser over USB or Bluetooth: net health, texts, map, range test.</span>
+    <span class="btn">Open</span></a></li>
+  <li><a href="https://github.com/sf-hab/fh-tdma-lora">
+    <span class="want">I want to build or develop</span>
+    <span class="what">Firmware</span>
+    <span class="how">Source, wiring for every board, terminal commands, how time and hopping work.</span>
+    <span class="btn">Firmware</span></a></li>
+  <li><a href="https://github.com/sf-hab/fhtdma-pi">
+    <span class="want">I want to connect networks</span>
+    <span class="what">Raspberry Pi bridge</span>
+    <span class="how">Joins nets at a high site: texts to a call sign or a net anywhere, and a live link page.</span>
+    <span class="btn">Pi bridge</span></a></li>
+</ul>
+
+<section id="first-message">
+  <h2>Your first message</h2>
+  <ol class="steps">
+    <li>Get two or more supported boards (table below). A GPS on each is best; one is enough, and with none the boards still agree on time among themselves.</li>
+    <li>Download <a href="https://github.com/sf-hab/fhtdma-install/releases/latest">FH-TDMA-Setup</a>, plug in a board, pick its type, enter the same <b>net call</b> on every board and a different <b>node call</b> on each, then press Flash firmware. Repeat for each board.</li>
+    <li>Open the <a href="https://sf-hab.github.io/fhtdma-web/">phone terminal</a>, tap Connect and pick the board. After about 30 seconds the Net tab shows the other boards.</li>
+    <li>Type a text on the Texts tab and send it. Every board on the net shows it.</li>
+  </ol>
+  <p>The same steps with pictures and checks: <a href="https://github.com/sf-hab/fh-tdma-lora/blob/main/docs/quick-start.md">quick start</a>.</p>
+</section>
+
+<section id="compatibility">
+  <h2>Compatibility</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Board</th><th>Radio</th><th>Bands</th><th>Setup utility</th><th>Run on hardware</th></tr></thead>
+    <tbody>
+      <tr><td>Heltec WiFi LoRa 32 V3 / V3.2</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Seeed XIAO ESP32-S3 + Wio-SX1262</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>Seeed XIAO ESP32-S3 + Wio-SX1262, voice build (mic, amp, PTT)</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>LilyGO T-Beam Supreme, 915&nbsp;MHz</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>LilyGO T-Beam, 433&nbsp;MHz</td><td>SX1276/8</td><td>70&nbsp;cm</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>LilyGO T-Beam, 915&nbsp;MHz (SX1276 or SX1262)</td><td>SX1276 / SX1262</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>LilyGO T-Beam SX1262, 433&nbsp;MHz</td><td>SX1262</td><td>70&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>LilyGO T3 LoRa32 V2.1_1.6</td><td>SX1276</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>Heltec WiFi LoRa 32 V2</td><td>SX1276</td><td>915, 33&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>Ebyte E22-400M22S on an ESP32 DevKitC</td><td>SX1262</td><td>70&nbsp;cm</td><td class="y">Yes</td><td class="c">Compile only</td></tr>
+      <tr><td>RAK WisBlock RAK4631 / RAK4630 (nRF52840)</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="n">No, PlatformIO</td><td class="y">Yes</td></tr>
+      <tr><td>RAK 1&nbsp;W kit, RAK3401 + RAK13302 (nRF52840)</td><td>SX1262</td><td>915, 33&nbsp;cm</td><td class="n">No, PlatformIO</td><td class="c">Compile only</td></tr>
+    </tbody>
+  </table></div>
+  <p class="c" style="margin-top:10px">Firmware 0.38.0. All boards on one band share a net, and every board in a net should run the same firmware version. Wiring and pins: <a href="https://github.com/sf-hab/fh-tdma-lora/blob/main/docs/wiring.md">wiring</a> and <a href="https://github.com/sf-hab/fh-tdma-lora/blob/main/docs/boards.md">other boards</a>.</p>
+
+  <div class="tw" style="margin-top:18px"><table>
+    <thead><tr><th>Phone terminal on</th><th>USB cable</th><th>Bluetooth</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome on Android</td><td class="y">Yes (OTG cable)</td><td class="y">Yes</td></tr>
+      <tr><td>Chrome or Edge on a PC</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+      <tr><td>iPhone and iPad</td><td class="n">No</td><td class="y">Yes, in the Bluefy browser</td></tr>
+      <tr><td>Firefox, Safari</td><td class="n">No</td><td class="n">No</td></tr>
+    </tbody>
+  </table></div>
+  <p class="c" style="margin-top:10px">Bluetooth needs <code>set ble on</code> on the board first. Over a cable the phone powers the board, so an older phone may struggle.</p>
+</section>
+
+<section id="status">
+  <h2>Status <span class="status">Experimental, before 1.0</span></h2>
+  <p style="max-width:72ch;margin:0">Bench nets of up to 12 boards on 915&nbsp;MHz and a 70&nbsp;cm net joined through a Pi bridge run on hardware, and drive tests are under way. The aim for 1.0: the net proven to stay together in field use, and easy for someone new to set up from these pages alone. Latest releases: <a href="https://github.com/sf-hab/fhtdma-install/releases">setup utility</a>, <a href="https://github.com/sf-hab/fh-tdma-lora">firmware</a>.</p>
+</section>
+
+<section id="limitations">
+  <h2>Known limitations</h2>
+  <ul class="plain">
+    <li>Field use is still being proven. Nets of more than about 16 boards have only been simulated, and the simulator shows today's firmware losing hold of one net above that; a fix is drafted.</li>
+    <li>Every board in a net needs the same firmware version.</li>
+    <li>No encryption and no authentication. Anyone with the firmware and your net call can join or listen. On the amateur bands encryption isn't allowed anyway.</li>
+    <li>Voice (Codec2 2400&nbsp;bit/s) needs a board with a microphone, amplifier and PTT wired, and is experimental.</li>
+    <li>The setup utility runs on Windows and Linux; on macOS, run it from source. It can't flash the RAK (nRF52840) boards.</li>
+    <li>The Pi bridge links Pis over Ethernet or another IP link; long-distance radio links between high sites are not built yet.</li>
+    <li>GPS modules are read at 9600 baud only.</li>
+  </ul>
+</section>
+
+<section id="terms">
+  <h2>Terms used on every page</h2>
+  <dl class="terms">
+    <dt>Net</dt><dd>A group of nodes that hop together and share time slots. Up to 100 nodes.</dd>
+    <dt>Net call</dt><dd>The call sign that names a net (<code>set call</code>). The same on every node of the net; it seeds the hop sequence.</dd>
+    <dt>Node call</dt><dd>Each node's own call sign (<code>set mycall</code>), different on every node. On the amateur bands it must be your licensed call.</dd>
+    <dt>Manager</dt><dd>The node that hands out time slots and sends the net's beacons. Chosen by the net itself; deputies take over if it goes quiet.</dd>
+    <dt>Time source</dt><dd>The node whose clock the net follows: a node with GPS if there is one.</dd>
+    <dt>Bridge</dt><dd>A Raspberry Pi with one node per net plugged in by USB, passing texts between nets.</dd>
+    <dt>Phone terminal</dt><dd>The web page that runs a node from a phone or PC.</dd>
+    <dt>Setup utility</dt><dd>FH-TDMA-Setup, the program that flashes and configures a board.</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>FH-TDMA LoRa is a project of <a href="https://sf-hab.org">SF-HAB</a>. Free software: the firmware and phone terminal are under the GNU GPL version 3 or later, the setup utility under GPL version 2 or later.
+  <a href="https://github.com/sf-hab/fh-tdma-lora/blob/main/CONTRIBUTING.md">Contributing</a> &middot;
+  <a href="https://github.com/sf-hab/fh-tdma-lora/security/policy">Reporting a security problem</a> &middot;
+  <a href="https://github.com/sf-hab/fh-tdma-lora/issues">Issues</a></p>
+  <p>Repositories: <a href="https://github.com/sf-hab/fhtdma-install">fhtdma-install</a> &middot; <a href="https://github.com/sf-hab/fhtdma-web">fhtdma-web</a> &middot; <a href="https://github.com/sf-hab/fh-tdma-lora">fh-tdma-lora</a> &middot; <a href="https://github.com/sf-hab/fhtdma-pi">fhtdma-pi</a></p>
+</footer>
+
+</div>
+</body>
+</html>
